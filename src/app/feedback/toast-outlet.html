@@ -1,0 +1,25 @@
+<section class="toast-outlet" aria-live="polite">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <article class="toast" [class]="'toast--' + toast.type" role="status">
+      <div class="toast__content">
+        <strong>{{ toast.titleKey | translate }}</strong>
+        <p>{{ toast.messageKey | translate: params(toast) }}</p>
+        @if (toast.retryAt) {
+          <p class="muted">
+            {{
+              'toast.retryLater' | translate: { time: languageService.formatTime(toast.retryAt) }
+            }}
+          </p>
+        }
+      </div>
+      <button
+        type="button"
+        class="icon-button"
+        [attr.aria-label]="'toast.dismiss' | translate"
+        (click)="toastService.dismiss(toast.id)"
+      >
+        ×
+      </button>
+    </article>
+  }
+</section>

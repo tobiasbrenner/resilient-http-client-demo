@@ -1,0 +1,223 @@
+{
+  "app": {
+    "title": "Resilient HTTP Client",
+    "subtitle": "Interactive demo with a simulated backend – no request leaves your browser.",
+    "nav": {
+      "scenarios": "Scenarios",
+      "signals": "Signals & boundaries",
+      "router": "Router"
+    },
+    "links": {
+      "library": "Library",
+      "docs": "Docs"
+    },
+    "language": "Language",
+    "resetBackend": "Reset backend",
+    "backendReset": "The simulated backend was reset."
+  },
+  "topic": {
+    "PRODUCT_LIST": "Product list",
+    "ANNUAL_REPORT": "Annual report",
+    "STOCK": "Stock",
+    "SEARCH": "Search",
+    "INVENTORY_SYNC": "Inventory sync",
+    "RECOMMENDATIONS": "Recommendations",
+    "ACCOUNT": "Account",
+    "PLACE_ORDER": "Place order",
+    "PLACE_ORDER_IDEMPOTENT": "Place order (idempotent)",
+    "PRODUCT": "Product details",
+    "PRICES": "Prices",
+    "ROUTE_PRODUCT": "Product page"
+  },
+  "error": {
+    "productList": "The product list could not be loaded.",
+    "annualReport": "The annual report could not be loaded.",
+    "stock": "The stock could not be loaded.",
+    "search": "The search is currently not available.",
+    "inventorySync": "The inventory service is under maintenance.",
+    "recommendations": "Personal recommendations are not available.",
+    "account": "Your session has expired. Please sign in again.",
+    "placeOrder": "Your order could not be placed. Nothing was charged.",
+    "product": "The product details could not be loaded.",
+    "prices": "The prices could not be loaded.",
+    "routeProduct": "The product page could not be loaded.",
+    "generic": "Something went wrong."
+  },
+  "monitor": {
+    "title": "Request monitor",
+    "subtitle": "Live state from ResilienceEventsService.activeRequests()",
+    "empty": "No active requests. Start a scenario.",
+    "status": {
+      "pending": "Pending",
+      "retrying": "Retrying",
+      "waitingForUserDecision": "Waiting for you"
+    },
+    "slow": "slow",
+    "attempt": "Retry {{retryCount}}",
+    "nextRetry": "next in {{remaining}}",
+    "allowedIn": "allowed in {{remaining}}",
+    "elapsed": "{{remaining}} running"
+  },
+  "eventLog": {
+    "title": "Event log",
+    "subtitle": "ResilienceEventsService.events$",
+    "empty": "No events yet.",
+    "clear": "Clear",
+    "type": {
+      "start": "start",
+      "delayed": "delayed",
+      "retry": "retry",
+      "waitingForUserDecision": "waiting",
+      "fail": "fail",
+      "finalize": "finalize"
+    },
+    "detail": {
+      "retry": "retry {{retryCount}} in {{remaining}} after {{status}}",
+      "waiting": "after {{status}}, retry allowed {{retryAt}}",
+      "fail": "status {{status}}",
+      "finalize": "{{outcome}} after {{duration}}"
+    }
+  },
+  "outcome": {
+    "success": "success",
+    "failover": "fallback",
+    "error": "error",
+    "cancelled": "cancelled"
+  },
+  "delayed": {
+    "title": "Taking longer than usual",
+    "message": "Still working on: {{topics}}"
+  },
+  "decision": {
+    "title": "Service temporarily unavailable",
+    "message": "\"{{topic}}\" failed after {{retryCount}} attempts (status {{status}}).",
+    "retryAt": "The server asked us to wait until {{time}}.",
+    "retry": "Try again",
+    "retryIn": "Try again (starts in {{remaining}})",
+    "cancel": "Cancel",
+    "more": "{{count}} more requests are waiting for a decision."
+  },
+  "toast": {
+    "dismiss": "Dismiss",
+    "error": {
+      "title": "Request failed"
+    },
+    "failover": {
+      "title": "Showing fallback data",
+      "message": "{{topic}} is not available right now. We show default content instead."
+    },
+    "recovered": {
+      "title": "Recovered",
+      "message": "{{topic}} succeeded after {{retryCount}} retries."
+    },
+    "retryAfter": {
+      "title": "Server is busy",
+      "message": "{{topic}}: the server asked us to wait {{remaining}}."
+    },
+    "retryLater": "You can try again at {{time}}."
+  },
+  "scenarios": {
+    "intro": "Every card sends a request through the ResilientHttpClientService. Watch the request monitor, the event log and the notifications while the library handles the failures."
+  },
+  "scenario": {
+    "run": "Run",
+    "cancel": "Cancel",
+    "expectation": "What you will see",
+    "status": {
+      "idle": "Not started",
+      "loading": "Loading",
+      "success": "Success",
+      "failover": "Fallback data",
+      "error": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "live": {
+      "pending": "Waiting for the server…",
+      "slow": "Taking longer than usual…",
+      "retrying": "Retry {{retryCount}} starts in {{remaining}}",
+      "waiting": "Waiting for your decision"
+    },
+    "success": {
+      "title": "Healthy endpoint",
+      "description": "GET /api/products answers within 400 ms.",
+      "expectation": "A short loading skeleton, then the data. Start and finalize events in the log."
+    },
+    "slow": {
+      "title": "Slow endpoint",
+      "description": "GET /api/reports/annual needs 4.5 s. isDelayedAfterMs is 1.5 s.",
+      "expectation": "After 1.5 s the request is marked as slow and a global hint appears."
+    },
+    "flaky": {
+      "title": "Flaky endpoint with exponential backoff",
+      "description": "GET /api/stock fails 3 times with 503, then recovers.",
+      "expectation": "Retries after ~1 s, ~2 s and ~4 s (with jitter), then a \"recovered\" notification."
+    },
+    "rateLimit": {
+      "title": "Rate limited (Retry-After)",
+      "description": "GET /api/search answers 429 with \"Retry-After: 5\" once.",
+      "expectation": "The client waits 5 s as requested instead of its own 0 ms first retry."
+    },
+    "maintenance": {
+      "title": "Maintenance with user decision",
+      "description": "GET /api/inventory/sync answers 503 with \"Retry-After: 45\" for 45 s.",
+      "expectation": "Retry-After exceeds maxRetryAfterMs (30 s): the loop stops and a dialog with countdown asks you. Retrying early waits for the remaining time."
+    },
+    "failover": {
+      "title": "Failover response",
+      "description": "GET /api/recommendations always fails with 500.",
+      "expectation": "After all retries, the configured default recommendations are shown."
+    },
+    "unauthorized": {
+      "title": "Not retryable error",
+      "description": "GET /api/account answers 401.",
+      "expectation": "No retry at all, an error notification with a localized message."
+    },
+    "orderUnsafe": {
+      "title": "POST without opt-in",
+      "description": "POST /api/orders fails once with 502.",
+      "expectation": "Write requests are not retried by default: the order fails immediately."
+    },
+    "orderIdempotent": {
+      "title": "POST with opt-in and idempotency key",
+      "description": "Same endpoint, topic with retryOnMethodList: [\"POST\"].",
+      "expectation": "The order is retried with the same Idempotency-Key and succeeds."
+    }
+  },
+  "signals": {
+    "intro": "Signal based APIs: resilientResource() inside a @boundary, and Angular's httpResource() through the resilience interceptor.",
+    "resource": {
+      "title": "resilientResource() + @boundary",
+      "description": "The details component reads product.value(). If the resource finally fails, reading the value throws and the @boundary shows a fallback with $reset().",
+      "select": "Product",
+      "hint": {
+        "1": "answers fast",
+        "2": "fails once, retried automatically",
+        "3": "slow, shows the delayed state",
+        "4": "fails 3 times: boundary, then \"Try again\" works"
+      }
+    },
+    "boundary": {
+      "title": "This part of the page failed",
+      "message": "The component threw while rendering: {{message}}",
+      "retry": "Try again ($reset)"
+    },
+    "prices": {
+      "title": "httpResource() + resilienceInterceptor",
+      "description": "A plain httpResource with resilienceContext(\"PRICES\"). The first attempt fails with 502 and is retried by the interceptor.",
+      "reload": "Reload"
+    }
+  },
+  "router": {
+    "intro": "Router resources (withRouterResources) load the product with httpResource and resilienceContext. If the resource finally fails, the route's errorComponent (withErrorBoundaries) is shown.",
+    "select": "Choose a product page",
+    "placeholder": "Select a product to navigate to its page.",
+    "error": {
+      "title": "The product page could not be shown",
+      "message": "The route component failed: {{message}}",
+      "hint": "Product 4 recovers after three failed attempts. Navigate to it again."
+    }
+  },
+  "product": {
+    "price": "Price"
+  }
+}

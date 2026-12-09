@@ -1,0 +1,40 @@
+@if (request(); as request) {
+  <div class="dialog-backdrop">
+    <section class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="decision-title">
+      <h2 id="decision-title">{{ 'decision.title' | translate }}</h2>
+      <p>
+        {{
+          'decision.message'
+            | translate
+              : {
+                  topic: (topicLabelKey(request.topic) | translate),
+                  retryCount: request.retryCount,
+                  status: request.failedOnStatusCode ?? '-',
+                }
+        }}
+      </p>
+      @if (request.retryAt) {
+        <p class="muted">
+          {{
+            'decision.retryAt' | translate: { time: languageService.formatTime(request.retryAt) }
+          }}
+        </p>
+      }
+      @if (waitingCount() > 1) {
+        <p class="muted">{{ 'decision.more' | translate: { count: waitingCount() - 1 } }}</p>
+      }
+      <div class="dialog__actions">
+        <button type="button" class="button button--secondary" (click)="request.cancel()">
+          {{ 'decision.cancel' | translate }}
+        </button>
+        <button type="button" class="button" (click)="request.retry()">
+          @if (isRetryAllowedNow(request.retryAt)) {
+            {{ 'decision.retry' | translate }}
+          } @else {
+            {{ 'decision.retryIn' | translate: { remaining: clock.remaining(request.retryAt) } }}
+          }
+        </button>
+      </div>
+    </section>
+  </div>
+}

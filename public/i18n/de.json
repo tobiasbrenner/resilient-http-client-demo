@@ -1,0 +1,223 @@
+{
+  "app": {
+    "title": "Resilient HTTP Client",
+    "subtitle": "Interaktive Demo mit simuliertem Backend – kein Request verlässt deinen Browser.",
+    "nav": {
+      "scenarios": "Szenarien",
+      "signals": "Signals & Boundaries",
+      "router": "Router"
+    },
+    "links": {
+      "library": "Library",
+      "docs": "Doku"
+    },
+    "language": "Sprache",
+    "resetBackend": "Backend zurücksetzen",
+    "backendReset": "Das simulierte Backend wurde zurückgesetzt."
+  },
+  "topic": {
+    "PRODUCT_LIST": "Produktliste",
+    "ANNUAL_REPORT": "Jahresbericht",
+    "STOCK": "Lagerbestand",
+    "SEARCH": "Suche",
+    "INVENTORY_SYNC": "Inventur-Abgleich",
+    "RECOMMENDATIONS": "Empfehlungen",
+    "ACCOUNT": "Konto",
+    "PLACE_ORDER": "Bestellung",
+    "PLACE_ORDER_IDEMPOTENT": "Bestellung (idempotent)",
+    "PRODUCT": "Produktdetails",
+    "PRICES": "Preise",
+    "ROUTE_PRODUCT": "Produktseite"
+  },
+  "error": {
+    "productList": "Die Produktliste konnte nicht geladen werden.",
+    "annualReport": "Der Jahresbericht konnte nicht geladen werden.",
+    "stock": "Der Lagerbestand konnte nicht geladen werden.",
+    "search": "Die Suche ist gerade nicht verfügbar.",
+    "inventorySync": "Der Inventur-Service wird gerade gewartet.",
+    "recommendations": "Persönliche Empfehlungen sind nicht verfügbar.",
+    "account": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+    "placeOrder": "Deine Bestellung konnte nicht aufgegeben werden. Es wurde nichts abgebucht.",
+    "product": "Die Produktdetails konnten nicht geladen werden.",
+    "prices": "Die Preise konnten nicht geladen werden.",
+    "routeProduct": "Die Produktseite konnte nicht geladen werden.",
+    "generic": "Etwas ist schiefgelaufen."
+  },
+  "monitor": {
+    "title": "Request-Monitor",
+    "subtitle": "Live-Zustand aus ResilienceEventsService.activeRequests()",
+    "empty": "Keine aktiven Requests. Starte ein Szenario.",
+    "status": {
+      "pending": "Läuft",
+      "retrying": "Wiederholung",
+      "waitingForUserDecision": "Wartet auf dich"
+    },
+    "slow": "langsam",
+    "attempt": "Wiederholung {{retryCount}}",
+    "nextRetry": "nächste in {{remaining}}",
+    "allowedIn": "erlaubt in {{remaining}}",
+    "elapsed": "läuft seit {{remaining}}"
+  },
+  "eventLog": {
+    "title": "Event-Log",
+    "subtitle": "ResilienceEventsService.events$",
+    "empty": "Noch keine Events.",
+    "clear": "Leeren",
+    "type": {
+      "start": "start",
+      "delayed": "delayed",
+      "retry": "retry",
+      "waitingForUserDecision": "waiting",
+      "fail": "fail",
+      "finalize": "finalize"
+    },
+    "detail": {
+      "retry": "Wiederholung {{retryCount}} in {{remaining}} nach {{status}}",
+      "waiting": "nach {{status}}, Wiederholung erlaubt {{retryAt}}",
+      "fail": "Status {{status}}",
+      "finalize": "{{outcome}} nach {{duration}}"
+    }
+  },
+  "outcome": {
+    "success": "Erfolg",
+    "failover": "Fallback",
+    "error": "Fehler",
+    "cancelled": "abgebrochen"
+  },
+  "delayed": {
+    "title": "Das dauert länger als üblich",
+    "message": "Wird noch geladen: {{topics}}"
+  },
+  "decision": {
+    "title": "Service vorübergehend nicht verfügbar",
+    "message": "„{{topic}}“ ist nach {{retryCount}} Versuchen fehlgeschlagen (Status {{status}}).",
+    "retryAt": "Der Server hat uns gebeten, bis {{time}} zu warten.",
+    "retry": "Erneut versuchen",
+    "retryIn": "Erneut versuchen (startet in {{remaining}})",
+    "cancel": "Abbrechen",
+    "more": "{{count}} weitere Requests warten auf eine Entscheidung."
+  },
+  "toast": {
+    "dismiss": "Schließen",
+    "error": {
+      "title": "Request fehlgeschlagen"
+    },
+    "failover": {
+      "title": "Ersatzdaten werden angezeigt",
+      "message": "{{topic}} ist gerade nicht verfügbar. Wir zeigen stattdessen Standardinhalte."
+    },
+    "recovered": {
+      "title": "Wiederhergestellt",
+      "message": "{{topic}} war nach {{retryCount}} Wiederholungen erfolgreich."
+    },
+    "retryAfter": {
+      "title": "Server ist ausgelastet",
+      "message": "{{topic}}: Der Server hat uns gebeten, {{remaining}} zu warten."
+    },
+    "retryLater": "Du kannst es um {{time}} erneut versuchen."
+  },
+  "scenarios": {
+    "intro": "Jede Karte sendet einen Request über den ResilientHttpClientService. Beobachte den Request-Monitor, das Event-Log und die Benachrichtigungen, während die Library die Fehler behandelt."
+  },
+  "scenario": {
+    "run": "Starten",
+    "cancel": "Abbrechen",
+    "expectation": "Was du sehen wirst",
+    "status": {
+      "idle": "Nicht gestartet",
+      "loading": "Lädt",
+      "success": "Erfolg",
+      "failover": "Ersatzdaten",
+      "error": "Fehlgeschlagen",
+      "cancelled": "Abgebrochen"
+    },
+    "live": {
+      "pending": "Warte auf den Server…",
+      "slow": "Das dauert länger als üblich…",
+      "retrying": "Wiederholung {{retryCount}} startet in {{remaining}}",
+      "waiting": "Wartet auf deine Entscheidung"
+    },
+    "success": {
+      "title": "Gesunder Endpunkt",
+      "description": "GET /api/products antwortet innerhalb von 400 ms.",
+      "expectation": "Ein kurzes Lade-Skeleton, dann die Daten. Start- und Finalize-Events im Log."
+    },
+    "slow": {
+      "title": "Langsamer Endpunkt",
+      "description": "GET /api/reports/annual braucht 4,5 s. isDelayedAfterMs ist 1,5 s.",
+      "expectation": "Nach 1,5 s wird der Request als langsam markiert und ein globaler Hinweis erscheint."
+    },
+    "flaky": {
+      "title": "Instabiler Endpunkt mit exponentiellem Backoff",
+      "description": "GET /api/stock schlägt 3-mal mit 503 fehl und erholt sich dann.",
+      "expectation": "Wiederholungen nach ~1 s, ~2 s und ~4 s (mit Jitter), danach eine „Wiederhergestellt“-Meldung."
+    },
+    "rateLimit": {
+      "title": "Rate-Limit (Retry-After)",
+      "description": "GET /api/search antwortet einmal mit 429 und „Retry-After: 5“.",
+      "expectation": "Der Client wartet wie gewünscht 5 s statt seiner eigenen ersten Wiederholung nach 0 ms."
+    },
+    "maintenance": {
+      "title": "Wartung mit Nutzerentscheidung",
+      "description": "GET /api/inventory/sync antwortet 45 s lang mit 503 und „Retry-After: 45“.",
+      "expectation": "Retry-After überschreitet maxRetryAfterMs (30 s): Die Schleife endet und ein Dialog mit Countdown fragt dich. Ein früher Versuch wartet die Restzeit ab."
+    },
+    "failover": {
+      "title": "Failover-Antwort",
+      "description": "GET /api/recommendations schlägt immer mit 500 fehl.",
+      "expectation": "Nach allen Wiederholungen werden die konfigurierten Standard-Empfehlungen angezeigt."
+    },
+    "unauthorized": {
+      "title": "Nicht wiederholbarer Fehler",
+      "description": "GET /api/account antwortet mit 401.",
+      "expectation": "Keine Wiederholung, eine Fehlermeldung mit übersetztem Text."
+    },
+    "orderUnsafe": {
+      "title": "POST ohne Opt-in",
+      "description": "POST /api/orders schlägt einmal mit 502 fehl.",
+      "expectation": "Schreibende Requests werden standardmäßig nicht wiederholt: Die Bestellung schlägt sofort fehl."
+    },
+    "orderIdempotent": {
+      "title": "POST mit Opt-in und Idempotency-Key",
+      "description": "Gleicher Endpunkt, Topic mit retryOnMethodList: [\"POST\"].",
+      "expectation": "Die Bestellung wird mit demselben Idempotency-Key wiederholt und ist erfolgreich."
+    }
+  },
+  "signals": {
+    "intro": "Signal-basierte APIs: resilientResource() in einem @boundary und Angulars httpResource() über den Resilience-Interceptor.",
+    "resource": {
+      "title": "resilientResource() + @boundary",
+      "description": "Die Detail-Komponente liest product.value(). Schlägt die Resource endgültig fehl, wirft das Lesen des Werts und der @boundary zeigt einen Fallback mit $reset().",
+      "select": "Produkt",
+      "hint": {
+        "1": "antwortet schnell",
+        "2": "schlägt einmal fehl, wird automatisch wiederholt",
+        "3": "langsam, zeigt den Verzögert-Zustand",
+        "4": "schlägt 3-mal fehl: Boundary, danach klappt „Erneut versuchen“"
+      }
+    },
+    "boundary": {
+      "title": "Dieser Teil der Seite ist fehlgeschlagen",
+      "message": "Die Komponente hat beim Rendern einen Fehler geworfen: {{message}}",
+      "retry": "Erneut versuchen ($reset)"
+    },
+    "prices": {
+      "title": "httpResource() + resilienceInterceptor",
+      "description": "Eine normale httpResource mit resilienceContext(\"PRICES\"). Der erste Versuch schlägt mit 502 fehl und wird vom Interceptor wiederholt.",
+      "reload": "Neu laden"
+    }
+  },
+  "router": {
+    "intro": "Router-Resources (withRouterResources) laden das Produkt mit httpResource und resilienceContext. Schlägt die Resource endgültig fehl, wird die errorComponent der Route (withErrorBoundaries) angezeigt.",
+    "select": "Wähle eine Produktseite",
+    "placeholder": "Wähle ein Produkt, um zu seiner Seite zu navigieren.",
+    "error": {
+      "title": "Die Produktseite konnte nicht angezeigt werden",
+      "message": "Die Routen-Komponente ist fehlgeschlagen: {{message}}",
+      "hint": "Produkt 4 erholt sich nach drei Fehlversuchen. Navigiere erneut dorthin."
+    }
+  },
+  "product": {
+    "price": "Preis"
+  }
+}

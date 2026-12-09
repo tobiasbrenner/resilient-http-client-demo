@@ -1,0 +1,8 @@
+<section class="error-panel" role="alert">
+  <h3>{{ title() }}</h3>
+  <p>{{ message() }}</p>
+  <ng-content />
+  @if (retryLabel()) {
+    <button type="button" class="button" (click)="retry.emit()">{{ retryLabel() }}</button>
+  }
+</section>

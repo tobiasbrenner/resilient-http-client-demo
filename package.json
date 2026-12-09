@@ -1,0 +1,64 @@
+{
+  "name": "resilient-http-client-demo",
+  "version": "1.0.0",
+  "description": "Interactive demo of the resilient-http-client Angular library with a simulated backend",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:pages": "ng build --base-href /resilient-http-client-demo/",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false",
+    "test:watch": "ng test",
+    "format": "prettier --write \"src/**/*.{ts,html,css}\" \"public/**/*.json\"",
+    "format:check": "prettier --check \"src/**/*.{ts,html,css}\" \"public/**/*.json\"",
+    "lib:refresh": "yarn --cwd ../resilient-http-service build && yarn upgrade resilient-http-client"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tobiasbrenner/resilient-http-client-demo.git"
+  },
+  "homepage": "https://tobiasbrenner.github.io/resilient-http-client-demo/",
+  "bugs": {
+    "url": "https://github.com/tobiasbrenner/resilient-http-client-demo/issues",
+    "email": "tobias.brenner1981@gmail.com"
+  },
+  "author": "Tobias Brenner <tobias.brenner1981@gmail.com>",
+  "keywords": [
+    "resilient-http-client",
+    "angular",
+    "demo",
+    "resilience",
+    "retry",
+    "retry-after",
+    "signals",
+    "error-boundaries"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "packageManager": "yarn@1.22.22",
+  "dependencies": {
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@angular/router": "^22.3.2",
+    "@ngx-translate/core": "^18.1.0",
+    "@ngx-translate/http-loader": "^18.1.0",
+    "resilient-http-client": "file:../resilient-http-service/dist/resilient-http-client",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.9.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.2",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

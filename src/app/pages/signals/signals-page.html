@@ -1,0 +1,44 @@
+<p class="intro">{{ 'signals.intro' | translate }}</p>
+<div class="card-grid card-grid--wide">
+  <section class="card">
+    <h3>{{ 'signals.resource.title' | translate }}</h3>
+    <p>{{ 'signals.resource.description' | translate }}</p>
+    <div
+      class="segmented"
+      role="radiogroup"
+      [attr.aria-label]="'signals.resource.select' | translate"
+    >
+      @for (product of products; track product.id) {
+        <button
+          type="button"
+          role="radio"
+          [attr.aria-checked]="selectedId() === product.id"
+          [class.is-active]="selectedId() === product.id"
+          (click)="selectedId.set(product.id)"
+        >
+          #{{ product.id }}
+          <small>{{ 'signals.resource.hint.' + product.id | translate }}</small>
+        </button>
+      }
+    </div>
+
+    @for (productId of [selectedId()]; track productId) {
+      @boundary {
+        <app-product-details [productId]="productId" />
+      } @error (let error) {
+        <app-error-panel
+          [title]="'signals.boundary.title' | translate"
+          [message]="'signals.boundary.message' | translate: { message: error.message }"
+          [retryLabel]="'signals.boundary.retry' | translate"
+          (retry)="$reset()"
+        />
+      }
+    }
+  </section>
+
+  <section class="card">
+    <h3>{{ 'signals.prices.title' | translate }}</h3>
+    <p>{{ 'signals.prices.description' | translate }}</p>
+    <app-prices-panel />
+  </section>
+</div>

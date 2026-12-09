@@ -1,0 +1,6 @@
+<app-error-panel
+  [title]="'router.error.title' | translate"
+  [message]="'router.error.message' | translate: { message: error()?.message ?? '' }"
+>
+  <p class="muted">{{ 'router.error.hint' | translate }}</p>
+</app-error-panel>

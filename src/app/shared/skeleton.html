@@ -1,0 +1,5 @@
+<div class="skeleton" [class.skeleton--card]="variant() === 'card'" aria-hidden="true">
+  @for (line of lineList(); track $index) {
+    <span class="skeleton__line" [style.width.%]="line"></span>
+  }
+</div>

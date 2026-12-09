@@ -1,0 +1,76 @@
+# Builds and tests the demo and deploys it to GitHub Pages on pushes to main.
+# Until resilient-http-client 3.x is published on npm, the library is built from its repository.
+
+name: CI and GitHub Pages
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout demo
+        uses: actions/checkout@v7
+        with:
+          path: resilient-http-client-demo
+      - name: Checkout library
+        uses: actions/checkout@v7
+        with:
+          repository: tobiasbrenner/resilient-http-service
+          ref: main
+          path: resilient-http-service
+      - name: Use Node.js from .nvmrc
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: resilient-http-client-demo/.nvmrc
+      - name: Build library
+        working-directory: resilient-http-service
+        run: |
+          yarn install --frozen-lockfile
+          yarn build
+      - name: Install dependencies
+        working-directory: resilient-http-client-demo
+        run: yarn install --frozen-lockfile
+      - name: Check formatting
+        working-directory: resilient-http-client-demo
+        run: yarn format:check
+      - name: Test
+        working-directory: resilient-http-client-demo
+        run: yarn test
+      - name: Build for GitHub Pages
+        working-directory: resilient-http-client-demo
+        run: |
+          yarn build:pages
+          cp dist/resilient-http-client-demo/browser/index.html dist/resilient-http-client-demo/browser/404.html
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: resilient-http-client-demo/dist/resilient-http-client-demo/browser
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

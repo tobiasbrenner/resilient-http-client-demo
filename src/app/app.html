@@ -1,0 +1,46 @@
+<header class="app-header">
+  <div class="app-header__brand">
+    <h1>{{ 'app.title' | translate }}</h1>
+    <p class="muted">{{ 'app.subtitle' | translate }}</p>
+  </div>
+  <nav class="app-nav">
+    <a routerLink="/scenarios" routerLinkActive="is-active">{{
+      'app.nav.scenarios' | translate
+    }}</a>
+    <a routerLink="/signals" routerLinkActive="is-active">{{ 'app.nav.signals' | translate }}</a>
+    <a routerLink="/router" routerLinkActive="is-active">{{ 'app.nav.router' | translate }}</a>
+  </nav>
+  <div class="app-header__actions">
+    <label>
+      <span class="visually-hidden">{{ 'app.language' | translate }}</span>
+      <select
+        [value]="languageService.language()"
+        (change)="changeLanguage($any($event.target).value)"
+      >
+        @for (language of languages; track language) {
+          <option [value]="language">{{ language.toUpperCase() }}</option>
+        }
+      </select>
+    </label>
+    <button type="button" class="button button--secondary" (click)="resetBackend()">
+      {{ 'app.resetBackend' | translate }}
+    </button>
+    <a [href]="libraryUrl" target="_blank" rel="noopener">{{ 'app.links.library' | translate }}</a>
+    <a [href]="docsUrl" target="_blank" rel="noopener">{{ 'app.links.docs' | translate }}</a>
+  </div>
+</header>
+
+<app-delayed-banner />
+
+<div class="layout">
+  <main class="layout__main">
+    <router-outlet />
+  </main>
+  <aside class="layout__aside">
+    <app-request-monitor />
+    <app-event-log />
+  </aside>
+</div>
+
+<app-decision-dialog />
+<app-toast-outlet />

@@ -1,0 +1,9 @@
+@if (delayedTopics().length) {
+  <div class="banner" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <div>
+      <strong>{{ 'delayed.title' | translate }}</strong>
+      <span>{{ 'delayed.message' | translate: { topics: topicNames() } }}</span>
+    </div>
+  </div>
+}

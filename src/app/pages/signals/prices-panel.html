@@ -1,0 +1,21 @@
+@if (prices.isLoading()) {
+  <app-skeleton [lines]="4" />
+} @else if (prices.hasValue()) {
+  <table class="table">
+    <tbody>
+      @for (price of prices.value(); track price.productId) {
+        <tr>
+          <td>#{{ price.productId }}</td>
+          <td>{{ languageService.formatCurrency(price.price, price.currency) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+<button
+  type="button"
+  class="button button--secondary"
+  (click)="reloadCount.update((count) => count + 1)"
+>
+  {{ 'signals.prices.reload' | translate }}
+</button>

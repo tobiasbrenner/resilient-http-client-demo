@@ -1,0 +1,13 @@
+<p class="intro">{{ 'router.intro' | translate }}</p>
+<section class="card">
+  <h3>{{ 'router.select' | translate }}</h3>
+  <nav class="segmented">
+    @for (product of products; track product.id) {
+      <a [routerLink]="['products', product.id]" routerLinkActive="is-active">
+        #{{ product.id }}
+        <small>{{ 'signals.resource.hint.' + product.id | translate }}</small>
+      </a>
+    }
+  </nav>
+  <router-outlet />
+</section>

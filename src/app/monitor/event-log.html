@@ -1,0 +1,27 @@
+<section class="panel">
+  <header class="panel__header">
+    <h2>{{ 'eventLog.title' | translate }}</h2>
+    <code class="muted">{{ 'eventLog.subtitle' | translate }}</code>
+    <button type="button" class="link-button" (click)="clear()">
+      {{ 'eventLog.clear' | translate }}
+    </button>
+  </header>
+  @if (visibleEvents().length) {
+    <ol class="event-log">
+      @for (event of visibleEvents(); track $index) {
+        <li class="event-log__item">
+          <time class="muted">{{ languageService.formatTime(event.timestamp) }}</time>
+          <span class="event-type" [class]="'event-type--' + event.type">
+            {{ 'eventLog.type.' + event.type | translate }}
+          </span>
+          <span class="event-log__topic">{{ topicLabelKey(event.topic) | translate }}</span>
+          @if (detail(event); as detail) {
+            <span class="muted">{{ detail.key | translate: detail.params }}</span>
+          }
+        </li>
+      }
+    </ol>
+  } @else {
+    <p class="muted">{{ 'eventLog.empty' | translate }}</p>
+  }
+</section>

@@ -1,0 +1,40 @@
+<section class="panel">
+  <header class="panel__header">
+    <h2>{{ 'monitor.title' | translate }}</h2>
+    <code class="muted">{{ 'monitor.subtitle' | translate }}</code>
+  </header>
+  @if (events.activeRequests().length) {
+    <ul class="monitor-list">
+      @for (request of events.activeRequests(); track request.requestId) {
+        <li class="monitor-item" [class]="'monitor-item--' + request.status">
+          <div class="monitor-item__head">
+            <strong>{{ topicLabelKey(request.topic) | translate }}</strong>
+            <span class="badge" [class]="'badge--' + request.status">
+              {{ 'monitor.status.' + request.status | translate }}
+            </span>
+            @if (request.isDelayed) {
+              <span class="badge badge--slow">{{ 'monitor.slow' | translate }}</span>
+            }
+          </div>
+          <code class="monitor-item__url">{{ request.method }} {{ request.url }}</code>
+          <div class="monitor-item__meta">
+            <span>{{ 'monitor.elapsed' | translate: { remaining: elapsed(request) } }}</span>
+            @if (request.retryCount) {
+              <span>{{ 'monitor.attempt' | translate: { retryCount: request.retryCount } }}</span>
+            }
+            @if (request.retryAt && request.retryAt > clock.now()) {
+              <span>
+                {{
+                  (request.status === 'retrying' ? 'monitor.nextRetry' : 'monitor.allowedIn')
+                    | translate: { remaining: clock.remaining(request.retryAt) }
+                }}
+              </span>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="muted">{{ 'monitor.empty' | translate }}</p>
+  }
+</section>

@@ -1,0 +1,12 @@
+@if (product().isLoading()) {
+  <app-skeleton variant="card" [lines]="4" />
+} @else if (product().value(); as product) {
+  <article class="product">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <p>
+      <strong>{{ 'product.price' | translate }}:</strong>
+      {{ languageService.formatCurrency(product.price) }}
+    </p>
+  </article>
+}

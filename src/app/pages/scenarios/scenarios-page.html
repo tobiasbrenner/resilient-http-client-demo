@@ -1,0 +1,6 @@
+<p class="intro">{{ 'scenarios.intro' | translate }}</p>
+<div class="card-grid">
+  @for (scenario of scenarios; track scenario.id) {
+    <app-scenario-card [scenario]="scenario" />
+  }
+</div>

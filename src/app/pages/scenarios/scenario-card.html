@@ -1,0 +1,60 @@
+<article class="card scenario-card">
+  <header class="scenario-card__header">
+    <h3>{{ key('title') | translate }}</h3>
+    <span class="badge" [class]="'badge--' + status()">
+      {{ 'scenario.status.' + status() | translate }}
+    </span>
+  </header>
+  <p>{{ key('description') | translate }}</p>
+  <div class="chips">
+    @for (feature of scenario().features; track feature) {
+      <code class="chip">{{ feature }}</code>
+    }
+  </div>
+  <details class="scenario-card__expectation">
+    <summary>{{ 'scenario.expectation' | translate }}</summary>
+    <p>{{ key('expectation') | translate }}</p>
+  </details>
+
+  <div class="scenario-card__result">
+    @if (status() === 'loading') {
+      <p class="live-status">
+        <span class="spinner" aria-hidden="true"></span>
+        @switch (activeRequest()?.status) {
+          @case ('retrying') {
+            {{
+              'scenario.live.retrying'
+                | translate
+                  : {
+                      retryCount: activeRequest()?.retryCount ?? 0,
+                      remaining: clock.remaining(activeRequest()?.retryAt ?? null),
+                    }
+            }}
+          }
+          @case ('waitingForUserDecision') {
+            {{ 'scenario.live.waiting' | translate }}
+          }
+          @default {
+            {{
+              (activeRequest()?.isDelayed ? 'scenario.live.slow' : 'scenario.live.pending')
+                | translate
+            }}
+          }
+        }
+      </p>
+      <app-skeleton [lines]="3" />
+    } @else if (data() !== undefined) {
+      <pre class="json">{{ data() | json }}</pre>
+    }
+  </div>
+
+  <footer class="scenario-card__actions">
+    @if (status() === 'loading') {
+      <button type="button" class="button button--secondary" (click)="cancel()">
+        {{ 'scenario.cancel' | translate }}
+      </button>
+    } @else {
+      <button type="button" class="button" (click)="run()">{{ 'scenario.run' | translate }}</button>
+    }
+  </footer>
+</article>
