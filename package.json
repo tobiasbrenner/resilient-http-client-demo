@@ -13,7 +13,9 @@
     "test:watch": "ng test",
     "format": "prettier --write \"src/**/*.{ts,html,css}\" \"public/**/*.json\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,css}\" \"public/**/*.json\"",
-    "lib:refresh": "yarn --cwd ../resilient-http-service build && yarn upgrade resilient-http-client"
+    "lib:local": "yarn add resilient-http-client@file:../resilient-http-service/dist/resilient-http-client",
+    "lib:published": "yarn add resilient-http-client@^3.0.0",
+    "lib:refresh": "yarn --cwd ../resilient-http-service build && yarn lib:local"
   },
   "repository": {
     "type": "git",
@@ -48,7 +50,7 @@
     "@angular/router": "^22.3.2",
     "@ngx-translate/core": "^18.1.0",
     "@ngx-translate/http-loader": "^18.1.0",
-    "resilient-http-client": "file:../resilient-http-service/dist/resilient-http-client",
+    "resilient-http-client": "^3.0.0",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1"
   },

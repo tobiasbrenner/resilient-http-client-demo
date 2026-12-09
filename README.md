@@ -62,7 +62,17 @@ same keys.
 
 Requirements: Node.js as defined in [`.nvmrc`](.nvmrc) and Yarn 1.
 
-Until `resilient-http-client` 3.x is published on npm, the demo uses the local build of the library. Clone both
+```shell
+nvm use
+yarn install
+yarn start
+```
+
+Open <http://localhost:4200>.
+
+### Using a local build of the library
+
+The demo depends on the published `resilient-http-client` package. To test unpublished library changes, clone both
 repositories next to each other:
 
 ```
@@ -72,19 +82,13 @@ development/
 ```
 
 ```shell
-nvm use
 yarn --cwd ../resilient-http-service install
-yarn --cwd ../resilient-http-service build
-yarn install
+yarn lib:refresh      # builds the library and switches the dependency to the local build
 yarn start
 ```
 
-Open <http://localhost:4200>.
-
-After changing the library, run `yarn lib:refresh` to rebuild it and update the dependency.
-
-Once 3.x is published, replace the `file:` dependency in `package.json` with `"resilient-http-client": "^3.0.0"` and
-remove the library build steps from the CI workflow.
+Run `yarn lib:refresh` again after every library change. `yarn lib:published` switches back to the published
+package. Do not commit `package.json` and `yarn.lock` while they point to the local build.
 
 ## Scripts
 
@@ -95,7 +99,9 @@ remove the library build steps from the CI workflow.
 | `yarn build:pages`  | Production build with the base href for GitHub Pages |
 | `yarn test`         | Unit and integration tests (Vitest) |
 | `yarn format`       | Format sources with Prettier |
-| `yarn lib:refresh`  | Rebuild the local library and update the dependency |
+| `yarn lib:refresh`  | Build the local library and use it as dependency |
+| `yarn lib:local`    | Use the local library build as dependency |
+| `yarn lib:published`| Use the published library from npm |
 
 ## Deployment
 
