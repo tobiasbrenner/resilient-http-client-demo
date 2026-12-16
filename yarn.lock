@@ -2281,10 +2281,10 @@ require-from-string@^2.0.2:
   resolved "https://registry.yarnpkg.com/require-from-string/-/require-from-string-2.0.2.tgz#89a7fdd938261267318eafe14f9c32e598c36909"
   integrity sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==
 
-resilient-http-client@^3.0.0:
-  version "3.0.1"
-  resolved "https://registry.yarnpkg.com/resilient-http-client/-/resilient-http-client-3.0.1.tgz#2542975d572a993c1b4bcc68b5e604ca553e3b52"
-  integrity sha512-TTohQsiDwuMCjRcpWqXIudaid0ezYmGRDCi4cugJ5qVgmjrs2+MLW/bLtaySbSP3ieKHg/uf2p/Jl54Xwt/AlQ==
+resilient-http-client@^3.0.2:
+  version "3.0.2"
+  resolved "https://registry.yarnpkg.com/resilient-http-client/-/resilient-http-client-3.0.2.tgz#bea88858d7c5295436afaf39b84c09bc5c9009a1"
+  integrity sha512-1xkLo9wmpIO9tniAPjHakO8iVtAQlYhdnCl80jBsqww22b6rHO8m/fkuh9LZGEAAbSRJC4EQbSdIo0OQ4Jjh4w==
   dependencies:
     tslib "^2.9.1"
 
